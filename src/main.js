@@ -3,7 +3,7 @@ import "./style.css";
 document.querySelector("#app").innerHTML = `
   <main class="container">
     <h1>Minha ONG</h1>
-    <p>Bem-vindo ao nosso projeto!</p>
+    <p>Bem-vindo ao nosso projeto! Trabalhamos para transformar vidas e ajudar nossa comunidade.</p>
 
     <div class="status">
       <h2 id="status">Verificando a API...</h2>
