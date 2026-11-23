@@ -45,3 +45,11 @@ http://localhost:5173
 GET /api/health
 
 A API retorna o status de funcionamento e a data e horário da consulta.
+
+## Funcionalidades
+
+- Página inicial da ONG.
+- API desenvolvida com Express.
+- Verificação de saúde da API.
+- Exibição automática do status e horário da consulta.
+- Integração entre frontend e backend utilizando proxy do Vite.
