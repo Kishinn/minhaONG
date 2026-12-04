@@ -45,3 +45,10 @@ export const excluirDoador = (id) =>
 // VERIFICAR API
 export const verificarSaude = () => requisicao("/health");
 export const listarItens = () => requisicao("/itens");
+export const listarDoacoes = () => requisicao("/doacoes");
+
+export const criarDoacao = (doacao) =>
+  requisicao("/doacoes", {
+    method: "POST",
+    body: JSON.stringify(doacao),
+  });

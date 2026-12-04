@@ -8,8 +8,7 @@ export async function renderizarDoadores() {
       <h2>Cadastro de Doadores</h2>
 
       <form id="form-doador">
-        <input type="hidden" id="id-doador">
-
+        <input type="hidden" id="id-doador-edicao">
         <label for="nome">Nome:</label>
         <input id="nome" type="text" required placeholder="Nome do doador">
 
@@ -30,7 +29,7 @@ export async function renderizarDoadores() {
     </section>
   `;
 
-  const form = document.querySelector("#form-doador");
+  const form = document.querySelector("#id-doador-edicao");
   const lista = document.querySelector("#lista-doadores");
   const mensagem = document.querySelector("#mensagem");
   const campoId = document.querySelector("#id-doador");

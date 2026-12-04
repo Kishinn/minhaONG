@@ -1,12 +1,31 @@
 import "dotenv/config";
 import express from "express";
 import { testarConexao } from "./database.js";
+import pool from "./database.js";
+import itensRouter from "./itens.js";
+import doacoesRouter from "./doacoes.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use("/api/itens", itensRouter);
+app.use("/api/doacoes", doacoesRouter);
+app.get("/api/teste3", (req, res) => {
+  res.send("SERVIDOR ATUALIZADO!");
+});
+console.log(
+  "ROTAS REGISTRADAS:",
+  app._router?.stack?.map((r) => r.route?.path || r.regexp?.toString()),
+);
+console.log("ARQUIVO DOACOES IMPORTADO:", typeof doacoesRouter);
+app.get("/api/teste2", (req, res) => {
+  res.send("TESTE 2 FUNCIONOU!");
+});
+console.log("ROTA DE DOAÇÕES CARREGADA");
+app.get("/api/teste", (req, res) => {
+  res.json({ mensagem: "Rota funcionando!" });
+});
 
 app.get("/api/health", (req, res) => {
   res.json({
@@ -14,8 +33,7 @@ app.get("/api/health", (req, res) => {
     data: new Date().toLocaleString("pt-BR"),
   });
 });
-import pool from "./database.js";
-import itensRouter from "./itens.js";
+
 app.post("/api/doadores", async (req, res) => {
   try {
     const { nome, email, telefone } = req.body;
