@@ -44,3 +44,4 @@ export const excluirDoador = (id) =>
 
 // VERIFICAR API
 export const verificarSaude = () => requisicao("/health");
+export const listarItens = () => requisicao("/itens");

@@ -1,6 +1,7 @@
 import "./style.css";
 import { renderizarDoadores } from "./pages/doadores.js";
 import { verificarSaude } from "./api.js";
+import { renderizarItens } from "./pages/itens.js";
 
 document.querySelector("#app").innerHTML = `
   <main class="container">
@@ -13,6 +14,7 @@ document.querySelector("#app").innerHTML = `
     </div>
 
     <section id="tela-doadores"></section>
+    <section id="tela-itens"></section>
   </main>
 `;
 
@@ -31,6 +33,7 @@ async function iniciar() {
   }
 
   await renderizarDoadores();
+  await renderizarItens();
 }
 
 iniciar();

@@ -6,6 +6,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+app.use("/api/itens", itensRouter);
 
 app.get("/api/health", (req, res) => {
   res.json({
@@ -14,7 +15,7 @@ app.get("/api/health", (req, res) => {
   });
 });
 import pool from "./database.js";
-
+import itensRouter from "./itens.js";
 app.post("/api/doadores", async (req, res) => {
   try {
     const { nome, email, telefone } = req.body;
